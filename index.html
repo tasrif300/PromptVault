@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>PromptVault — Ready-to-Use AI Prompts</title>
+  <meta name="description" content="1000+ ready-to-use AI prompts for students, creators, developers & freelancers.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     DESKTOP SIDEBAR  (hidden on mobile via CSS)
+════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-logo">Prompt<span>Vault</span></div>
+    <div class="sidebar-tagline">1000+ AI prompts, ready to use</div>
+  </div>
+  <nav class="sidebar-nav">
+    <button class="sidebar-nav-item active" id="snav-home" onclick="deskNav('home')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>Home
+    </button>
+    <button class="sidebar-nav-item" id="snav-saved" onclick="deskNav('saved')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>Saved Prompts
+    </button>
+    <button class="sidebar-nav-item" id="snav-settings" onclick="deskNav('settings')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>Settings
+    </button>
+  </nav>
+  <div class="sidebar-section-label">Categories</div>
+  <div class="sidebar-cats" id="sidebar-cats"></div>
+  <div class="sidebar-bottom">
+    <div class="sidebar-theme-row">
+      <span class="sidebar-theme-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>Dark Mode
+      </span>
+      <button class="toggle on" id="dark-toggle-desk" onclick="toggleDark()"></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════════════════
+     MAIN APP
+════════════════════════════════════════════════════ -->
+<div class="app-main" id="app-main">
+
+  <!-- Desktop sticky header -->
+  <header class="desk-header" id="desk-header" style="display:none">
+    <div class="desk-search-wrap">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input class="search-input" id="desk-search-input"
+               placeholder="Search 1000+ prompts…"
+               oninput="onSearch(this.value,'desk')">
+      </div>
+    </div>
+    <div class="desk-stats">
+      <div class="desk-stat-pill">
+        <strong id="total-count-desk">0</strong>&nbsp;Prompts
+      </div>
+      <div class="desk-stat-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        <strong id="saved-count-desk">0</strong>&nbsp;Saved
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════
+       HOME PAGE
+  ══════════════════ -->
+  <div class="page active" id="page-home">
+    <!-- Mobile header -->
+    <div class="header mobile-only">
+      <div class="header-logo">Prompt<span>Vault</span></div>
+      <button class="header-action" onclick="goSettings()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="page-content">
+      <!-- Mobile hero -->
+      <div class="hero mobile-only">
+        <div class="hero-eyebrow">AI Prompt Library</div>
+        <h1 class="hero-title">Find the <em>perfect</em> prompt, instantly.</h1>
+        <p class="hero-sub">1000+ ready-to-use prompts for students, creators, developers & freelancers.</p>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num" id="total-count">0</div><div class="stat-label">Prompts</div></div>
+          <div class="stat"><div class="stat-num" id="cat-count">0</div><div class="stat-label">Categories</div></div>
+          <div class="stat"><div class="stat-num" id="saved-count-hero">0</div><div class="stat-label">Saved</div></div>
+        </div>
+      </div>
+
+      <!-- Mobile search -->
+      <div class="search-wrap mobile-only">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input class="search-input" id="search-input" placeholder="Search prompts…" oninput="onSearch(this.value,'mobile')">
+        </div>
+      </div>
+
+      <!-- Search results -->
+      <div id="search-results-wrap" style="display:none">
+        <div class="results-info" id="search-results-info"></div>
+        <!-- Mobile results -->
+        <div class="cards-grid mobile-only" id="search-results-grid"></div>
+        <!-- Desktop results -->
+        <div style="padding:0 28px" class="desk-only">
+          <div class="cards-grid" id="desk-search-results-grid"></div>
+        </div>
+      </div>
+
+      <!-- Browse -->
+      <div id="browse-wrap">
+        <!-- Mobile categories -->
+        <div class="section mobile-only">
+          <div class="section-header"><span class="section-title">Categories</span></div>
+        </div>
+        <div class="cats-scroll mobile-only" id="cats-scroll"></div>
+
+        <!-- Mobile popular -->
+        <div class="section mobile-only" style="margin-top:6px">
+          <div class="section-header">
+            <span class="section-title">Popular Prompts</span>
+            <span class="section-link" onclick="showAllPrompts()">See all →</span>
+          </div>
+        </div>
+        <div class="cards-grid mobile-only" id="popular-grid"></div>
+
+        <!-- Desktop popular -->
+        <div class="desk-only" style="padding:24px 28px 40px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--muted)">Popular Prompts</div>
+            <span class="section-link" onclick="showAllPrompts()">See all →</span>
+          </div>
+          <div class="cards-grid" id="desk-popular-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       CATEGORY PAGE
+  ══════════════════ -->
+  <div class="page" id="page-category">
+    <div class="header mobile-only">
+      <button class="header-back" onclick="goHome()">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+      </button>
+      <div class="header-title" id="cat-page-title">Category</div>
+    </div>
+    <div class="page-content">
+      <div class="cat-header">
+        <div class="cat-header-emoji" id="cat-page-emoji"></div>
+        <div class="cat-header-title" id="cat-page-name"></div>
+        <div class="cat-header-count" id="cat-page-count"></div>
+      </div>
+      <!-- Mobile grid -->
+      <div class="cards-grid mobile-only" id="cat-grid"></div>
+      <!-- Desktop grid -->
+      <div class="desk-only" style="padding:20px 28px 40px">
+        <div class="cards-grid" id="desk-cat-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       DETAIL PAGE
+  ══════════════════ -->
+  <div class="page" id="page-detail">
+    <!-- Mobile header -->
+    <div class="header mobile-only">
+      <button class="header-back" onclick="goBack()">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+      </button>
+      <div class="header-title">Prompt Detail</div>
+      <button class="header-action" onclick="sharePrompt()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Desktop back bar -->
+    <div class="desk-only" style="padding:14px 28px 0;display:flex;align-items:center;gap:8px">
+      <button onclick="goBack()" style="display:flex;align-items:center;gap:6px;background:var(--bg3);border:1.5px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back
+      </button>
+      <button onclick="sharePrompt()" style="display:flex;align-items:center;gap:6px;background:var(--bg3);border:1.5px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;margin-left:auto">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>Share
+      </button>
+    </div>
+
+    <div class="page-content">
+      <div class="detail-hero" id="detail-hero">
+        <div class="detail-badge">
+          <span class="card-badge" id="detail-badge"></span>
+          <span id="detail-num" style="font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-left:4px"></span>
+        </div>
+        <div class="detail-title" id="detail-title"></div>
+        <div class="detail-desc" id="detail-desc"></div>
+      </div>
+      <div class="detail-body">
+        <div class="prompt-box" id="detail-prompt"></div>
+        <div class="detail-actions">
+          <button class="btn btn-lg btn-copy-lg" id="detail-copy-btn" onclick="copyDetailPrompt()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>Copy Prompt
+          </button>
+          <button class="btn btn-lg btn-save-lg" id="detail-save-btn" onclick="saveDetailPrompt()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="tips-section">
+          <div class="tips-title">Usage Tips</div>
+          <div id="detail-tips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       SAVED PAGE
+  ══════════════════ -->
+  <div class="page" id="page-saved">
+    <div class="header mobile-only">
+      <div class="header-logo">Prompt<span>Vault</span></div>
+    </div>
+    <div class="page-content">
+      <div class="section">
+        <div class="section-header">
+          <span class="section-title">Saved Prompts</span>
+          <span style="font-size:11px;color:var(--muted);background:var(--bg3);padding:3px 10px;border-radius:100px;border:1px solid var(--border)" id="saved-count-badge">0 saved</span>
+        </div>
+      </div>
+      <div class="mobile-only" id="saved-list"></div>
+      <div class="desk-only" style="padding:0 28px 40px"><div id="desk-saved-list"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       SETTINGS PAGE
+  ══════════════════ -->
+  <div class="page" id="page-settings">
+    <div class="header mobile-only">
+      <button class="header-back" onclick="goHome()">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+      </button>
+      <div class="header-title">Settings</div>
+    </div>
+    <div class="page-content">
+      <div class="settings-list">
+        <div class="setting-item">
+          <div class="setting-left">
+            <div class="setting-icon" style="background:rgba(99,102,241,0.15)">🌙</div>
+            <div>
+              <div class="setting-label">Dark Mode</div>
+              <div class="setting-sub">Switch light / dark theme</div>
+            </div>
+          </div>
+          <button class="toggle on" id="dark-toggle" onclick="toggleDark()"></button>
+        </div>
+        <div class="setting-item">
+          <div class="setting-left">
+            <div class="setting-icon" style="background:rgba(239,68,68,0.12)">🗑️</div>
+            <div>
+              <div class="setting-label">Clear Saved Prompts</div>
+              <div class="setting-sub" id="saved-count-settings">0 prompts saved</div>
+            </div>
+          </div>
+          <button class="btn-danger" onclick="clearSaved()">Clear</button>
+        </div>
+      </div>
+      <div class="about-box">
+        <div class="about-logo">Prompt<span style="color:var(--accent)">Vault</span></div>
+        <div class="about-ver">Version 3.0 · <span id="settings-total"></span> Prompts</div>
+        <div class="about-desc">Ready-to-use AI prompts for students, creators, freelancers & developers. Find, copy and save — all in one place.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app-main -->
+
+<!-- Mobile bottom nav -->
+<nav class="nav-bar mobile-only" id="nav-bar">
+  <button class="nav-item active" id="nav-home" onclick="showPage('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>Home
+  </button>
+  <button class="nav-item" id="nav-saved" onclick="showPage('saved')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+    </svg>Saved
+  </button>
+  <button class="nav-item" id="nav-settings" onclick="showPage('settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>Settings
+  </button>
+</nav>
+
+<div class="toast" id="toast">✓ Copied!</div>
+
+<script src="prompts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
